@@ -1,4 +1,4 @@
-from retrieval import retrieve_chunks
+from backend.retrieval import retrieve_chunks
 import os
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
@@ -37,6 +37,5 @@ def generate_answer(query):
 
     return response.content + "\n\nRetrieved sources:\n" + "\n".join(sources)
 
-print(generate_answer("How long does a refund take ?"))
 
 

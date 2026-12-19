@@ -6,3 +6,6 @@ sentence-transformers
 langchain-huggingface
 faiss-cpu
 langchain-groq
+fastapi
+uvicorn 
+pydantic
