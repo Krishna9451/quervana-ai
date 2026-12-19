@@ -9,3 +9,5 @@ langchain-groq
 fastapi
 uvicorn 
 pydantic
+streamlit
+requests
