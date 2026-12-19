@@ -24,7 +24,18 @@ def generate_answer(query):
     """
 
     response = llm.invoke(prompt)
-    return response.content
+    sources = []
+
+    for chunk in chunks:
+        source = chunk.metadata["source"]
+        page = chunk.metadata["page"] + 1
+
+        reference = f"{source} - Page {page}"
+
+        if reference not in sources:
+            sources.append(reference)
+
+    return response.content + "\n\nRetrieved sources:\n" + "\n".join(sources)
 
 print(generate_answer("How long does a refund take ?"))
 
