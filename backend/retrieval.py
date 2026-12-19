@@ -8,11 +8,7 @@ embeddings=HuggingFaceEmbeddings(
 
 vectorstore=FAISS.load_local("vectorstore",embeddings,allow_dangerous_deserialization=True)
 
+def retrieve_chunks(query):
+    results=vectorstore.similarity_search(query,k=3)
+    return results
 
-
-query="how long does a refund take?"
-
-result=vectorstore.similarity_search(query,k=3)
-
-for results in result:
-    print(results.page_content)
